@@ -100,6 +100,26 @@
       font-size: 0.95rem;
     }
 
+    .pay-card {
+      max-width: 360px;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .qr-img {
+      width: 240px;
+      max-width: 100%;
+      border-radius: 12px;
+      background: #000;
+      padding: 8px;
+    }
+    .pay-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     .float-wa {
       position: fixed; right: 18px; bottom: 18px; z-index: 30;
       background: var(--accent); color: #062110; font-weight: 700;
@@ -121,6 +141,7 @@
         <a href="#pricing">Packages</a>
         <a href="#faq">FAQ</a>
         <a href="#inquiry">Inquiry</a>
+        <a href="#pay">Pay</a>
       </nav>
       <a class="btn btn-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20a%20business%20website." target="_blank" rel="noopener">WhatsApp</a>
     </div>
@@ -214,6 +235,31 @@
         <button class="btn btn-wa" type="submit">Open WhatsApp with Inquiry</button>
       </form>
     </section>
+
+    <section id="pay">
+      <h2>Pay via UPI</h2>
+      <p class="section-sub">Scan the QR code below with PhonePe, Google Pay, or Paytm, then send the payment screenshot on WhatsApp to confirm your order.</p>
+
+      <div class="card pay-card">
+        <img
+          src="qr-code.png"
+          alt="PhonePe UPI QR Code"
+          class="qr-img"
+        />
+        <div class="muted">
+          UPI ID: <strong id="upiId" style="color: var(--text);">yourupi@ybl</strong>
+        </div>
+        <div class="pay-actions">
+          <button class="btn btn-ghost" type="button" onclick="copyUpi()">Copy UPI ID</button>
+          <a
+            class="btn btn-wa"
+            href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20have%20made%20a%20UPI%20payment.%20Here%20is%20my%20screenshot."
+            target="_blank"
+            rel="noopener"
+          >Confirm on WhatsApp</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <a class="float-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20have%20a%20question%20about%20your%20packages." target="_blank" rel="noopener">WhatsApp</a>
@@ -252,6 +298,12 @@
       );
       window.open(`https://wa.me/${PHONE}?text=${text}`, "_blank", "noopener");
     });
+
+    function copyUpi() {
+      const upi = document.getElementById("upiId").textContent.trim();
+      navigator.clipboard.writeText(upi);
+      alert("UPI ID copied: " + upi);
+    }
   </script>
 </body>
 </html>
