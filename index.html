@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Fee Web Studio | Fast Business Websites</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2434;
+      --text: #eef2f7;
+      --muted: #9fb0c7;
+      --accent: #25d366;
+      --accent-2: #3b82f6;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600;
+      text-decoration: none; border: 0; cursor: pointer; font-size: 0.95rem;
+    }
+    .btn-wa { background: var(--accent); color: #062110; }
+    .btn-primary { background: var(--accent-2); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .hero { padding: 68px 0 44px; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(37, 211, 102, 0.14); color: #7ef2a8;
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: var(--muted); max-width: 640px; font-size: 1.06rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 1.65rem; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; display: flex; flex-direction: column;
+    }
+    .price { font-size: 1.6rem; font-weight: 800; margin: 10px 0 6px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    ul { list-style: none; margin: 14px 0 20px; display: grid; gap: 8px; font-size: 0.93rem; color: #d5dfec; }
+    .card .btn { margin-top: auto; }
+
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: 0; color: var(--text);
+      padding: 16px 18px; font-size: 0.98rem; font-weight: 600;
+      display: flex; justify-content: space-between; cursor: pointer;
+    }
+    .faq-a { display: none; padding: 0 18px 16px; color: var(--muted); font-size: 0.93rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    .form-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; display: grid; gap: 14px; max-width: 640px;
+    }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .float-wa {
+      position: fixed; right: 18px; bottom: 18px; z-index: 30;
+      background: var(--accent); color: #062110; font-weight: 700;
+      padding: 12px 16px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      color: var(--muted); font-size: 0.88rem; margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">ZeroFee Studio</div>
+      <nav class="nav-links">
+        <a href="#pricing">Packages</a>
+        <a href="#faq">FAQ</a>
+        <a href="#inquiry">Inquiry</a>
+      </nav>
+      <a class="btn btn-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20a%20business%20website." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Zero AI • Zero Credits • Free Hosting Setup</span>
+      <h1>Business websites that never stop working over a credit limit.</h1>
+      <p>Fast, mobile-ready websites for local businesses, clinics, gyms, coaches, and freelancers—with direct WhatsApp inquiries, expandable FAQs, and no monthly AI fees.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20would%20like%20to%20book%20a%20website%20demo." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn btn-ghost" href="#pricing">View Packages</a>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Packages</h2>
+      <p class="section-sub">Pay via UPI or bank transfer. Hosting on GitHub Pages / Cloudflare Pages has ₹0 recurring server cost.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Starter Site</h3>
+          <div class="price">₹3,999</div>
+          <p class="muted">Best for solo pros &amp; first-time launches</p>
+          <ul>
+            <li>1-page responsive website</li>
+            <li>Pre-filled WhatsApp inquiry buttons</li>
+            <li>FAQ accordion &amp; Google Maps pin</li>
+            <li>Free static hosting setup</li>
+          </ul>
+          <a class="btn btn-primary" data-pkg="Starter Site (₹3,999)" href="#">Order Starter on WhatsApp</a>
+        </article>
+
+        <article class="card">
+          <h3>Local Business Pro</h3>
+          <div class="price">₹8,999</div>
+          <p class="muted">Best for clinics, shops &amp; institutes</p>
+          <ul>
+            <li>Multi-section layout + service catalog</li>
+            <li>Google Form / Sheet lead capture</li>
+            <li>Custom domain DNS guidance</li>
+            <li>On-page SEO &amp; speed polish</li>
+          </ul>
+          <a class="btn btn-primary" data-pkg="Local Business Pro (₹8,999)" href="#">Order Pro on WhatsApp</a>
+        </article>
+
+        <article class="card">
+          <h3>Monthly Care</h3>
+          <div class="price">₹1,499<span class="muted"> / mo</span></div>
+          <p class="muted">Manual edits—no bots or APIs</p>
+          <ul>
+            <li>Price, photo &amp; offer updates</li>
+            <li>Link &amp; form health checks</li>
+            <li>Backup copy in Git</li>
+            <li>Priority WhatsApp support</li>
+          </ul>
+          <a class="btn btn-ghost" data-pkg="Monthly Care (₹1,499/mo)" href="#">Start Care on WhatsApp</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Quick Answers (No Chat Credits Needed)</h2>
+      <p class="section-sub">Click any question to expand.</p>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do I have to pay monthly AI or chatbot fees? <span>+</span></button>
+        <div class="faq-a">No. Inquiries route straight to your WhatsApp, phone, or form—no AI API keys or token quotas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">How fast can you deliver? <span>+</span></button>
+        <div class="faq-a">Starter sites typically ship in 2–4 days once you share your logo, photos, pricing, and WhatsApp number.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Can I connect my own .in or .com domain later? <span>+</span></button>
+        <div class="faq-a">Yes. You can start on a free subdomain and point a custom domain whenever you are ready.</div>
+      </div>
+    </section>
+
+    <section id="inquiry">
+      <h2>Send Pre-Filled WhatsApp Inquiry</h2>
+      <p class="section-sub">Opens WhatsApp with your details already formatted—no backend database required.</p>
+      <form class="form-box" id="waForm">
+        <input type="text" id="name" placeholder="Your name or business name" required />
+        <select id="packageSelect">
+          <option value="Starter Site (₹3,999)">Starter Site — ₹3,999</option>
+          <option value="Local Business Pro (₹8,999)">Local Business Pro — ₹8,999</option>
+          <option value="Monthly Care (₹1,499/mo)">Monthly Care — ₹1,499/mo</option>
+        </select>
+        <textarea id="notes" rows="3" placeholder="What do you sell, and what is your target launch date?"></textarea>
+        <button class="btn btn-wa" type="submit">Open WhatsApp with Inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <a class="float-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20have%20a%20question%20about%20your%20packages." target="_blank" rel="noopener">WhatsApp</a>
+
+  <footer>
+    <div class="container">ZeroFee Studio • Static HTML/CSS/JS • Direct Human Support</div>
+  </footer>
+
+  <script>
+    const PHONE = "91XXXXXXXXXX"; // Replace with country code + number, no '+' or spaces
+
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        item.classList.toggle("open");
+        btn.querySelector("span").textContent = item.classList.contains("open") ? "−" : "+";
+      });
+    });
+
+    document.querySelectorAll("[data-pkg]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const pkg = link.getAttribute("data-pkg");
+        const msg = encodeURIComponent(`Hi, I want to inquire about ${pkg}. Please share next steps.`);
+        window.open(`https://wa.me/${PHONE}?text=${msg}`, "_blank", "noopener");
+      });
+    });
+
+    document.getElementById("waForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const pkg = document.getElementById("packageSelect").value;
+      const notes = document.getElementById("notes").value.trim();
+      const text = encodeURIComponent(
+        `Hi, I'm ${name}. Interested in: ${pkg}. Details: ${notes || "N/A"}`
+      );
+      window.open(`https://wa.me/${PHONE}?text=${text}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
